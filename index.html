@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Insight — a responsive, data-driven operations dashboard built on Mazer.">
+  <title>Insight | Operations Dashboard</title>
+  <link rel="shortcut icon" href="https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/compiled/svg/favicon.svg" type="image/x-icon">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/compiled/css/app.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/compiled/css/app-dark.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/compiled/css/iconly.css">
+  <link rel="stylesheet" href="assets/css/custom.css">
+</head>
+<body>
+<script src="https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/static/js/initTheme.js"></script>
+<div id="app">
+  <div id="sidebar" class="active">
+    <div class="sidebar-wrapper active">
+      <div class="sidebar-header position-relative">
+        <div class="d-flex justify-content-between align-items-center">
+          <a href="index.html" class="brand-lockup"><span class="brand-mark">i</span><span>insight<span class="brand-dot">.</span></span></a>
+          <div class="sidebar-toggler x"><a href="#" class="sidebar-hide d-xl-none d-block" aria-label="Close navigation"><i class="bi bi-x bi-middle"></i></a></div>
+        </div>
+      </div>
+      <div class="sidebar-menu">
+        <ul class="menu">
+          <li class="sidebar-title">Workspace</li>
+          <li class="sidebar-item active"><a href="#overview" class="sidebar-link"><i class="bi bi-grid-1x2-fill"></i><span>Overview</span></a></li>
+          <li class="sidebar-item"><a href="#orders" class="sidebar-link"><i class="bi bi-receipt"></i><span>Orders</span></a></li>
+          <li class="sidebar-item"><a href="#customers" class="sidebar-link"><i class="bi bi-people"></i><span>Customers</span></a></li>
+          <li class="sidebar-item"><a href="#performance" class="sidebar-link"><i class="bi bi-graph-up-arrow"></i><span>Performance</span></a></li>
+          <li class="sidebar-title">Manage</li>
+          <li class="sidebar-item"><a href="#reports" class="sidebar-link"><i class="bi bi-file-earmark-bar-graph"></i><span>Reports</span></a></li>
+          <li class="sidebar-item"><a href="#settings" class="sidebar-link"><i class="bi bi-sliders"></i><span>Settings</span></a></li>
+        </ul>
+      </div>
+      <div class="sidebar-footer">
+        <div class="sidebar-help-icon"><i class="bi bi-lightbulb"></i></div>
+        <div><strong>Need a hand?</strong><p>Visit the help centre for quick tips.</p><a href="https://github.com/zuramai/mazer" target="_blank" rel="noreferrer">Explore Mazer <i class="bi bi-arrow-up-right"></i></a></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="main">
+    <header class="mb-3">
+      <nav class="navbar navbar-expand navbar-light navbar-top">
+        <div class="container-fluid">
+          <a href="#" class="burger-btn d-block d-xl-none" aria-label="Open navigation"><i class="bi bi-justify fs-3"></i></a>
+          <div class="topbar-context d-none d-md-block"><span class="eyebrow">WORKSPACE</span><span class="context-name">Business overview</span></div>
+          <div class="ms-auto d-flex align-items-center gap-2">
+            <button class="btn btn-light btn-sm theme-toggle" id="themeToggle" type="button" aria-label="Toggle colour theme"><i class="bi bi-moon-stars"></i></button>
+            <button class="btn btn-light btn-sm position-relative" type="button" aria-label="Notifications"><i class="bi bi-bell"></i><span class="notification-dot"></span></button>
+            <div class="profile-chip"><span class="avatar">SK</span><span class="d-none d-sm-inline">Sanath Kumar</span><i class="bi bi-chevron-down small"></i></div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="page-content">
+      <section id="overview" class="page-heading">
+        <div>
+          <div class="eyebrow">MONDAY, 14 DECEMBER 2026</div>
+          <h1>Good morning, Sanath <span class="wave">✦</span></h1>
+          <p class="page-subtitle">Here’s what’s happening across your business today.</p>
+        </div>
+        <div class="heading-actions">
+          <label class="visually-hidden" for="periodFilter">Reporting period</label>
+          <select id="periodFilter" class="form-select form-select-sm period-select">
+            <option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option>
+          </select>
+          <button class="btn btn-primary btn-sm" id="exportBtn"><i class="bi bi-download me-1"></i> Export report</button>
+        </div>
+      </section>
+
+      <section class="row g-3 metric-row" aria-label="Key performance indicators">
+        <div class="col-12 col-sm-6 col-xl-3"><article class="card metric-card h-100"><div class="card-body">
+          <div class="metric-top"><span class="metric-label">Total revenue</span><span class="metric-icon revenue"><i class="bi bi-wallet2"></i></span></div>
+          <div class="metric-value" id="revenueValue">—</div><div class="metric-foot"><span class="trend positive"><i class="bi bi-arrow-up-right"></i> <span id="revenueTrend">—</span></span><span>vs previous period</span></div>
+        </div></article></div>
+        <div class="col-12 col-sm-6 col-xl-3"><article class="card metric-card h-100"><div class="card-body">
+          <div class="metric-top"><span class="metric-label">Total orders</span><span class="metric-icon orders"><i class="bi bi-bag-check"></i></span></div>
+          <div class="metric-value" id="ordersValue">—</div><div class="metric-foot"><span class="trend positive"><i class="bi bi-arrow-up-right"></i> <span id="ordersTrend">—</span></span><span>vs previous period</span></div>
+        </div></article></div>
+        <div class="col-12 col-sm-6 col-xl-3"><article class="card metric-card h-100"><div class="card-body">
+          <div class="metric-top"><span class="metric-label">Active customers</span><span class="metric-icon customers"><i class="bi bi-people"></i></span></div>
+          <div class="metric-value" id="customersValue">—</div><div class="metric-foot"><span class="trend positive"><i class="bi bi-arrow-up-right"></i> <span id="customersTrend">—</span></span><span>vs previous period</span></div>
+        </div></article></div>
+        <div class="col-12 col-sm-6 col-xl-3"><article class="card metric-card h-100"><div class="card-body">
+          <div class="metric-top"><span class="metric-label">Conversion rate</span><span class="metric-icon conversion"><i class="bi bi-bullseye"></i></span></div>
+          <div class="metric-value" id="conversionValue">—</div><div class="metric-foot"><span class="trend positive"><i class="bi bi-arrow-up-right"></i> <span id="conversionTrend">—</span></span><span>vs previous period</span></div>
+        </div></article></div>
+      </section>
+
+      <section class="row g-3 mt-1" id="performance">
+        <div class="col-12 col-xl-8"><article class="card chart-card h-100"><div class="card-header">
+          <div><h4>Revenue overview</h4><p class="card-subtitle">A look at revenue generated over time</p></div><span class="chart-legend"><span></span> Revenue</span>
+        </div><div class="card-body"><div class="chart-wrap"><canvas id="revenueChart" aria-label="Revenue line chart" role="img"></canvas></div></div></article></div>
+        <div class="col-12 col-xl-4"><article class="card channel-card h-100"><div class="card-header"><div><h4>Sales by channel</h4><p class="card-subtitle">Where orders are coming from</p></div></div>
+          <div class="card-body"><div class="channel-chart-wrap"><canvas id="channelChart" aria-label="Sales by channel doughnut chart" role="img"></canvas></div><div id="channelLegend" class="channel-legend"></div></div>
+        </article></div>
+      </section>
+
+      <section class="row g-3 mt-1">
+        <div class="col-12 col-xl-8" id="orders"><article class="card orders-card"><div class="card-header orders-header">
+          <div><h4>Recent orders</h4><p class="card-subtitle">Track the latest customer activity</p></div>
+          <div class="table-tools"><div class="search-box"><i class="bi bi-search"></i><input id="orderSearch" type="search" placeholder="Search orders..." aria-label="Search orders"></div>
+            <select id="statusFilter" class="form-select form-select-sm status-select" aria-label="Filter by order status"><option value="all">All status</option><option value="Completed">Completed</option><option value="Pending">Pending</option><option value="Processing">Processing</option><option value="Cancelled">Cancelled</option></select>
+          </div>
+        </div><div class="table-responsive"><table class="table align-middle mb-0"><thead><tr><th>Order ID</th><th>Customer</th><th>Date</th><th>Amount</th><th>Status</th></tr></thead><tbody id="ordersTable"><tr><td colspan="5" class="text-center py-4">Loading order data…</td></tr></tbody></table></div>
+          <div class="table-footer"><span id="tableCount">Showing orders</span><span class="data-note"><i class="bi bi-arrow-repeat"></i> Data from local JSON</span></div>
+        </article></div>
+        <div class="col-12 col-xl-4" id="customers"><article class="card activity-card h-100"><div class="card-header"><div><h4>Top customers</h4><p class="card-subtitle">By total spend</p></div><a href="#orders" class="text-link">View orders</a></div><div class="card-body" id="topCustomers"><div class="loading-line">Loading customers…</div></div></article></div>
+      </section>
+      <footer class="dashboard-footer"><span>© 2026 Insight Dashboard</span><span>Built with <a href="https://github.com/zuramai/mazer" target="_blank" rel="noreferrer">Mazer</a> · Sample data for demonstration</span></footer>
+    </main>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/static/js/components/dark.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/extensions/perfect-scrollbar/perfect-scrollbar.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/compiled/js/app.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
