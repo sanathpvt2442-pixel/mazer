@@ -143,3 +143,49 @@ document.getElementById("themeToggle").addEventListener("click", () => {
 });
 
 document.addEventListener("DOMContentLoaded", initDashboard);
+
+// Sidebar navigation and active menu handling
+document.addEventListener("DOMContentLoaded", () => {
+  const navLinks = document.querySelectorAll(
+    ".sidebar-menu .sidebar-link"
+  );
+
+  navLinks.forEach(link => {
+    link.addEventListener("click", event => {
+      const targetId = link.getAttribute("href");
+
+      if (!targetId || !targetId.startsWith("#")) return;
+
+      const target = document.querySelector(targetId);
+
+      // Only navigate when the target section exists
+      if (!target) return;
+
+      event.preventDefault();
+
+      // Update active sidebar colour
+      document.querySelectorAll(".sidebar-item").forEach(item => {
+        item.classList.remove("active");
+      });
+
+      link.closest(".sidebar-item").classList.add("active");
+
+      // Scroll to the selected section
+      target.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+
+      // Update workspace heading
+      const contextName = document.querySelector(".context-name");
+      const label = link.querySelector("span");
+
+      if (contextName && label) {
+        contextName.textContent = label.textContent.trim();
+      }
+
+      // Update URL hash
+      history.replaceState(null, "", targetId);
+    });
+  });
+});
